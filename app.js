@@ -56,14 +56,30 @@
       });
     });
 
-    canvas.addEventListener('mousemove', (e) => {
+    function updatePointer(clientX, clientY) {
       const rect = canvas.getBoundingClientRect();
-      mouseX = (e.clientX - rect.left) / rect.width;
-      mouseY = (e.clientY - rect.top) / rect.height;
+      mouseX = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+      mouseY = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
       hoverActive = true;
+    }
+
+    canvas.addEventListener('mousemove', (e) => {
+      updatePointer(e.clientX, e.clientY);
     });
 
     canvas.addEventListener('mouseleave', () => {
+      hoverActive = false;
+    });
+
+    canvas.addEventListener('touchstart', (e) => {
+      if (e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+
+    canvas.addEventListener('touchmove', (e) => {
+      if (e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+
+    canvas.addEventListener('touchend', () => {
       hoverActive = false;
     });
 

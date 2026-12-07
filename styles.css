@@ -39,6 +39,8 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -49,6 +51,7 @@ body {
   font-size: 16.5px;
   line-height: 1.58;
   padding: 20px 16px 40px;
+  overflow-x: hidden;
 }
 
 /* Single Continuous Printed Broadsheet Page */
@@ -60,6 +63,12 @@ body {
   padding: 24px 38px 44px;
   background-image: radial-gradient(rgba(36, 34, 29, 0.025) 1px, transparent 0);
   background-size: 18px 18px;
+}
+
+.col,
+.notice-col,
+.ca-clipping-body code {
+  min-width: 0;
 }
 
 .red {
@@ -1119,19 +1128,35 @@ body {
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   body {
     padding: 0;
+    font-size: 15.5px;
   }
 
   .sheet {
     border: none;
-    padding: 16px 16px 28px;
+    padding: 12px 14px 28px;
   }
 
+  /* Compact single-row mobile masthead bar */
   .masthead-bar {
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+    padding-bottom: 6px;
+  }
+
+  .masthead-bar span:last-child {
+    display: none;
+  }
+
+  .masthead-nameplate {
+    padding: 12px 0 10px;
+  }
+
+  .masthead-brand-row {
     flex-direction: column;
-    gap: 2px;
+    gap: 8px;
   }
 
   .masthead-seal-mirror {
@@ -1139,25 +1164,233 @@ body {
   }
 
   .masthead-seal {
-    width: 48px;
-    height: 48px;
+    width: 52px;
+    height: 52px;
+  }
+
+  .paper-title {
+    font-size: clamp(1.75rem, 8.2vw, 2.35rem);
+  }
+
+  .paper-motto {
+    font-size: 0.84rem;
+    margin-top: 4px;
+  }
+
+  /* Clean scrollable single-row mobile section nav */
+  .masthead-nav {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 18px;
+    padding: 10px 2px;
+    scrollbar-width: none;
+  }
+
+  .masthead-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .masthead-nav a {
+    white-space: nowrap;
+    font-size: 0.72rem;
+    padding: 4px 0;
+  }
+
+  .hero-banner-plate {
+    margin-top: 12px;
+    padding: 4px;
+  }
+
+  .front-page {
+    padding: 18px 0 24px;
+  }
+
+  .headline-block {
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+  }
+
+  .kicker {
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+  }
+
+  .banner-headline {
+    font-size: clamp(1.55rem, 7.2vw, 2.1rem);
+    line-height: 1.08;
+  }
+
+  .deck {
+    font-size: 0.98rem;
+  }
+
+  /* Avoid justified text rivers on narrow mobile columns */
+  .col-lead p {
+    text-align: left;
+    hyphens: none;
+  }
+
+  .dropcap::first-letter {
+    font-size: 2.65rem;
+  }
+
+  .ca-clipping-body code {
+    font-size: 0.7rem;
+  }
+
+  .action-row {
+    flex-direction: column;
+  }
+
+  .action-row .btn-red,
+  .action-row .btn-ink {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .wire-links {
+    justify-content: center;
+    padding-top: 4px;
+    font-size: 0.76rem;
+  }
+
+  .photo-frame img {
+    aspect-ratio: 4 / 3.8;
+  }
+
+  .rubber-stamp {
+    bottom: 10px;
+    right: 10px;
+    font-size: 0.72rem;
+    padding: 4px 8px;
+  }
+
+  .scope-btn {
+    min-height: 36px;
+    font-size: 0.68rem;
+  }
+
+  /* Sections */
+  .section-band {
+    padding: 26px 0;
+  }
+
+  .section-head {
+    margin-bottom: 18px;
+  }
+
+  /* Mobile Banknote */
+  .banknote {
+    padding: 16px 14px;
+    outline-offset: -5px;
+  }
+
+  .banknote-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .banknote-mini-seal {
+    width: 40px;
+    height: 40px;
+  }
+
+  .banknote-serial {
+    text-align: left;
+  }
+
+  .qubits-meta {
+    flex-direction: column;
+    gap: 3px;
   }
 
   .qubit-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
   }
 
+  .basis-choice {
+    min-height: 36px;
+    padding: 6px 0;
+    font-size: 0.9rem;
+  }
+
+  .banknote-footer {
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.64rem;
+  }
+
+  .lab-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .lab-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .lab-actions #btn-verify-clone {
+    grid-column: 1 / -1;
+    min-height: 44px;
+  }
+
+  .lab-actions button {
+    min-height: 38px;
+    width: 100%;
+  }
+
+  .lab-stats {
+    justify-content: space-between;
+    width: 100%;
+    padding: 8px 10px;
+    background: var(--paper-light);
+    border: 1px solid var(--rule-hair);
+    font-size: 0.72rem;
+  }
+
+  /* Chronology */
   .chronology-grid {
     grid-template-columns: 1fr;
   }
 
   .chron-item {
+    padding: 15px 4px;
     border-right: none !important;
     border-bottom: 1px solid var(--rule-hair) !important;
+  }
+
+  .chron-panic {
+    padding: 15px 12px;
   }
 
   .chron-now {
     flex-direction: column;
     gap: 6px;
+    padding: 14px 12px;
+  }
+
+  /* Classifieds Ledger */
+  .ledger-row {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .ledger-row dd {
+    text-align: left;
+  }
+
+  .colophon {
+    padding-top: 22px;
+  }
+
+  .colophon-links {
+    gap: 10px 14px;
   }
 }
