@@ -1,0 +1,1163 @@
+/* ==========================================================================
+   THE QUANTUM GAZETTE — 1969 Engraved Banknote & Broadsheet System
+   Colors sampled directly from the official Quantum Money 1969 banner & icon:
+     Parchment: #f2ead6 / #e7dcc4 / #f8f3e6
+     Ink:       #24221d / #4e493e
+     Teal:      #3e6d6b (engraved treasury teal)
+     Brass:     #9c7a35 (antique brass trim)
+     Rust:      #b84a27 (photon-arrow rust / rubber stamp)
+   ========================================================================== */
+
+:root {
+  --paper: #f2ead6;
+  --paper-tint: #e7dcc4;
+  --paper-light: #f8f3e6;
+  --ink: #24221d;
+  --ink-soft: #4e493e;
+  --ink-muted: #70695b;
+
+  --teal: #3e6d6b;
+  --teal-dark: #2c5250;
+  --teal-tint: rgba(62, 109, 107, 0.1);
+  --brass: #9c7a35;
+  --red: #b84a27;
+
+  --rule: #24221d;
+  --rule-hair: rgba(36, 34, 29, 0.22);
+
+  --font-serif-head: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-serif-body: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-typewriter: 'Special Elite', 'Courier New', monospace;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: #dfd4bc;
+  color: var(--ink);
+  font-family: var(--font-serif-body);
+  font-size: 16.5px;
+  line-height: 1.58;
+  padding: 20px 16px 40px;
+}
+
+/* Single Continuous Printed Broadsheet Page */
+.sheet {
+  max-width: 1120px;
+  margin: 0 auto;
+  background: var(--paper);
+  border: 1px solid rgba(36, 34, 29, 0.34);
+  padding: 24px 38px 44px;
+  background-image: radial-gradient(rgba(36, 34, 29, 0.025) 1px, transparent 0);
+  background-size: 18px 18px;
+}
+
+.red {
+  color: var(--red);
+}
+
+/* ==========================================================================
+   Masthead & Engraved Banner Plate
+   ========================================================================== */
+.masthead-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--brass);
+}
+
+.masthead-nameplate {
+  text-align: center;
+  padding: 16px 0 14px;
+  border-bottom: 3px double var(--teal);
+}
+
+.masthead-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.masthead-seal {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--brass);
+  flex-shrink: 0;
+}
+
+.masthead-titles {
+  flex: 1;
+}
+
+.paper-title {
+  display: block;
+  font-family: var(--font-serif-head);
+  font-weight: 900;
+  font-size: clamp(1.9rem, 4.8vw, 3.6rem);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.paper-motto {
+  margin: 7px 0 0;
+  font-family: var(--font-serif-body);
+  font-style: italic;
+  font-size: 0.94rem;
+  color: var(--ink-soft);
+}
+
+.paper-motto strong {
+  color: var(--teal-dark);
+}
+
+.masthead-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 26px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule-hair);
+}
+
+.masthead-nav a {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.masthead-nav a:hover {
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.masthead-nav a.nav-cta {
+  color: var(--red);
+  font-weight: 700;
+}
+
+/* Full-width Engraved Banknote Banner */
+.hero-banner-plate {
+  margin: 18px 0 0;
+  padding: 6px;
+  background: var(--paper-light);
+  border: 1px solid var(--brass);
+}
+
+.hero-banner-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ==========================================================================
+   Buttons (Flat Print Ink — Harmonized Teal & Rust)
+   ========================================================================== */
+.btn-red,
+.btn-ink,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 10px 16px;
+  cursor: pointer;
+  border: 1.5px solid var(--teal-dark);
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 0.7rem;
+}
+
+.btn-red {
+  background: var(--red);
+  color: var(--paper-light);
+  border-color: var(--red);
+}
+
+.btn-red:hover {
+  background: #983b1d;
+  border-color: #983b1d;
+}
+
+.btn-ink {
+  background: transparent;
+  color: var(--teal-dark);
+}
+
+.btn-ink:hover {
+  background: var(--teal-dark);
+  color: var(--paper-light);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-soft);
+  border-style: dashed;
+  border-color: var(--brass);
+}
+
+.btn-ghost:hover {
+  border-style: solid;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   Front Page
+   ========================================================================== */
+.front-page {
+  padding: 26px 0 36px;
+}
+
+.headline-block {
+  text-align: center;
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid var(--rule-hair);
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--teal-dark);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.banner-headline {
+  font-family: var(--font-serif-head);
+  font-weight: 900;
+  font-size: clamp(1.95rem, 4.1vw, 3.2rem);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  margin: 0 0 14px;
+}
+
+.deck {
+  max-width: 780px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--ink-soft);
+  line-height: 1.48;
+}
+
+/* 3-Column Broadsheet Grid with Vertical Column Hairlines */
+.front-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr 0.95fr;
+  gap: 0;
+  align-items: start;
+}
+
+.col {
+  padding: 0 22px;
+}
+
+.col:first-child {
+  padding-left: 0;
+}
+
+.col:last-child {
+  padding-right: 0;
+}
+
+.col + .col {
+  border-left: 1px solid var(--rule-hair);
+}
+
+.byline {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--teal-dark);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--rule-hair);
+}
+
+.col-lead p {
+  margin: 0 0 13px;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.dropcap::first-letter {
+  font-family: var(--font-serif-head);
+  font-weight: 900;
+  float: left;
+  font-size: 3.2rem;
+  line-height: 0.82;
+  padding: 4px 8px 0 0;
+  color: var(--teal-dark);
+}
+
+/* Contract Address Clipping */
+.ca-clipping {
+  background: var(--paper-light);
+  border: 1px dashed var(--teal-dark);
+  padding: 10px 12px;
+  margin: 18px 0 16px;
+}
+
+.ca-clipping-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--teal-dark);
+  margin-bottom: 6px;
+}
+
+.ca-clipping-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ca-clipping-body code {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.wire-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.wire-links a {
+  color: var(--teal-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.wire-links a:hover {
+  color: var(--red);
+}
+
+/* Center Front-Page Archival Photograph */
+.col-photo {
+  margin: 0;
+}
+
+.photo-frame {
+  position: relative;
+  border: 1.5px solid var(--brass);
+  padding: 6px;
+  background: var(--paper-light);
+}
+
+.photo-frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1.04;
+  object-fit: cover;
+  object-position: center 20%;
+  filter: sepia(22%) contrast(1.04) saturate(0.8);
+}
+
+.rubber-stamp {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  font-family: var(--font-typewriter);
+  color: var(--red);
+  border: 2.5px solid var(--red);
+  background: rgba(248, 243, 230, 0.93);
+  padding: 5px 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  transform: rotate(-7deg);
+  letter-spacing: 0.08em;
+}
+
+.rubber-stamp span {
+  font-size: 0.62rem;
+}
+
+.col-photo figcaption {
+  margin-top: 10px;
+  font-size: 0.88rem;
+  line-height: 1.48;
+  color: var(--ink-soft);
+}
+
+.col-photo figcaption strong {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+/* Right Column: 2026 Q-Day Dispatch & Engraved Oscillogram */
+.dispatch-box {
+  border-top: 2px solid var(--red);
+  border-bottom: 1px solid var(--rule-hair);
+  padding: 10px 0 14px;
+  margin-bottom: 18px;
+}
+
+.dispatch-tag {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--red);
+  margin-bottom: 6px;
+}
+
+.dispatch-title {
+  font-family: var(--font-serif-head);
+  font-size: 1.26rem;
+  line-height: 1.18;
+  margin: 0 0 8px;
+}
+
+.dispatch-box p {
+  margin: 0 0 9px;
+  font-size: 0.94rem;
+  color: var(--ink-soft);
+}
+
+.dispatch-box p:last-child {
+  margin-bottom: 0;
+}
+
+/* Ink-on-Parchment Oscillogram */
+.oscillogram-box {
+  background: var(--paper-light);
+  border: 1px solid var(--teal);
+  padding: 10px;
+}
+
+.oscillogram-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--teal-dark);
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--rule-hair);
+}
+
+#oscilloscope {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule-hair);
+  background: var(--paper);
+  cursor: crosshair;
+}
+
+.oscillogram-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.scope-btn {
+  background: transparent;
+  color: var(--ink-soft);
+  border: 1px solid var(--rule-hair);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 5px 4px;
+  cursor: pointer;
+}
+
+.scope-btn:hover {
+  border-color: var(--teal-dark);
+  color: var(--teal-dark);
+}
+
+.scope-btn.active {
+  background: var(--teal-dark);
+  color: var(--paper-light);
+  border-color: var(--teal-dark);
+}
+
+.oscillogram-cap {
+  margin-top: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Section Bands (Separated by Double Press Rules)
+   ========================================================================== */
+.section-band {
+  padding: 36px 0;
+  border-top: 3px double var(--teal);
+}
+
+.section-head {
+  max-width: 720px;
+  margin-bottom: 24px;
+}
+
+.section-num {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--teal-dark);
+  margin-bottom: 6px;
+}
+
+.section-head h2 {
+  font-family: var(--font-serif-head);
+  font-weight: 900;
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  line-height: 1.12;
+  margin: 0 0 8px;
+}
+
+.section-head p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+/* ==========================================================================
+   Section II — Engraved 1969 Banknote (Matching Official Banner Palette)
+   ========================================================================== */
+.banknote {
+  position: relative;
+  background: var(--paper-light);
+  border: 4px double var(--teal-dark);
+  outline: 1px solid var(--brass);
+  outline-offset: -7px;
+  padding: 22px 24px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.banknote-stamp {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0;
+  transform: scale(1.25) rotate(-7deg);
+  transition: all 0.22s ease;
+}
+
+.banknote-stamp.show {
+  opacity: 1;
+  transform: scale(1) rotate(-7deg);
+}
+
+.banknote-stamp .stamp-box {
+  font-family: var(--font-typewriter);
+  font-size: clamp(1.2rem, 2.8vw, 1.95rem);
+  font-weight: 700;
+  padding: 10px 22px;
+  border: 4px solid currentColor;
+  background: rgba(248, 243, 230, 0.96);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.banknote-stamp.failed .stamp-box {
+  color: var(--red);
+}
+
+.banknote-stamp.forged .stamp-box {
+  color: var(--teal-dark);
+}
+
+.banknote-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1.5px solid var(--teal);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.banknote-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.banknote-mini-seal {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--brass);
+  flex-shrink: 0;
+}
+
+.note-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  color: var(--teal-dark);
+}
+
+.note-title {
+  font-family: var(--font-typewriter);
+  font-size: clamp(1.05rem, 2vw, 1.45rem);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.banknote-serial {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+
+.banknote-serial strong {
+  display: block;
+  color: var(--red);
+  font-size: 0.92rem;
+}
+
+.qubits-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--teal-dark);
+  margin-bottom: 10px;
+}
+
+.qubit-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 8px;
+}
+
+.qubit-cell {
+  background: var(--paper);
+  border: 1px solid var(--teal);
+  padding: 10px 6px;
+  text-align: center;
+}
+
+.qubit-cell.matched {
+  background: var(--teal-tint);
+  border: 2px solid var(--teal-dark);
+}
+
+.qubit-cell.collapsed {
+  border: 2px solid var(--red);
+  background: rgba(184, 74, 39, 0.08);
+}
+
+.qubit-id {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.qubit-photon {
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.qubit-cell.collapsed .qubit-photon {
+  color: var(--red);
+}
+
+.qubit-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
+.basis-choice {
+  background: var(--paper-light);
+  color: var(--ink);
+  border: 1px solid var(--rule-hair);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+.basis-choice:hover {
+  border-color: var(--teal-dark);
+}
+
+.basis-choice.selected {
+  background: var(--teal-dark);
+  color: var(--paper-light);
+  border-color: var(--teal-dark);
+}
+
+.banknote-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--brass);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-soft);
+}
+
+.lab-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.lab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lab-stats {
+  display: flex;
+  gap: 18px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-soft);
+}
+
+.teletype-log {
+  background: var(--paper-tint);
+  border: 1px solid var(--rule-hair);
+  padding: 10px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  max-height: 108px;
+  overflow-y: auto;
+}
+
+.log-line {
+  margin-bottom: 4px;
+  color: var(--ink);
+}
+
+.log-line.dim {
+  color: var(--ink-muted);
+}
+
+.log-line.err {
+  color: var(--red);
+  font-weight: 600;
+}
+
+.log-line.warn {
+  color: var(--teal-dark);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Section III — Chronology (Newspaper Column Ledger)
+   ========================================================================== */
+.chronology-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--teal);
+  border-bottom: 1px solid var(--teal);
+}
+
+.chron-item {
+  padding: 18px 20px;
+  border-right: 1px solid var(--rule-hair);
+  border-bottom: 1px solid var(--rule-hair);
+}
+
+.chron-item:nth-child(3n) {
+  border-right: none;
+}
+
+.chron-item:nth-child(n + 4) {
+  border-bottom: none;
+}
+
+.chron-year {
+  font-family: var(--font-serif-head);
+  font-size: 1.55rem;
+  font-weight: 900;
+  color: var(--teal-dark);
+  line-height: 1.1;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.chron-year.red {
+  color: var(--red);
+}
+
+.panic-tag {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--paper-light);
+  background: var(--red);
+  padding: 2px 6px;
+}
+
+.chron-item h3 {
+  font-family: var(--font-typewriter);
+  font-size: 1rem;
+  margin: 0 0 6px;
+}
+
+.chron-item p {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--ink-soft);
+}
+
+.chron-panic {
+  background: var(--paper-light);
+}
+
+.chron-now {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  padding: 16px 20px;
+  background: var(--teal-tint);
+  border-bottom: 1px solid var(--teal);
+}
+
+.chron-now-label {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--teal-dark);
+  flex-shrink: 0;
+}
+
+.chron-now p {
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+/* ==========================================================================
+   Section IV — Classifieds & Monetary Ledger
+   ========================================================================== */
+.classifieds-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--teal);
+  border-bottom: 1px solid var(--teal);
+}
+
+.notice-col {
+  padding: 20px 24px;
+}
+
+.notice-col:first-child {
+  padding-left: 0;
+  border-right: 1px solid var(--rule-hair);
+}
+
+.notice-col:last-child {
+  padding-right: 0;
+}
+
+.notice-heading {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal-dark);
+  margin: 0 0 14px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule-hair);
+}
+
+.ledger {
+  margin: 0;
+}
+
+.ledger-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px dotted var(--rule-hair);
+  font-size: 0.95rem;
+}
+
+.ledger-row:last-child {
+  border-bottom: none;
+}
+
+.ledger-row dt {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.ledger-row dd {
+  margin: 0;
+  text-align: right;
+  color: var(--ink);
+}
+
+.acquire-list {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.acquire-list li {
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.acquire-list strong {
+  color: var(--ink);
+}
+
+.acquire-list code {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--red);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Colophon Footer
+   ========================================================================== */
+.colophon {
+  padding-top: 28px;
+  border-top: 3px double var(--teal);
+  text-align: center;
+}
+
+.colophon-title {
+  font-family: var(--font-serif-head);
+  font-weight: 900;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  color: var(--teal-dark);
+  margin-bottom: 8px;
+}
+
+.colophon-note {
+  max-width: 700px;
+  margin: 0 auto 14px;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.colophon-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.colophon-links a,
+.btn-text {
+  color: var(--teal-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+.colophon-links a:hover,
+.btn-text:hover {
+  color: var(--red);
+}
+
+.collapse-output {
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--red);
+  min-height: 1.2em;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 960px) {
+  .sheet {
+    padding: 20px 22px 32px;
+  }
+
+  .front-grid,
+  .classifieds-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .col {
+    padding: 18px 0;
+  }
+
+  .col + .col {
+    border-left: none;
+    border-top: 1px solid var(--rule-hair);
+  }
+
+  .qubit-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .chronology-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .chron-item:nth-child(3n) {
+    border-right: 1px solid var(--rule-hair);
+  }
+
+  .chron-item:nth-child(2n) {
+    border-right: none;
+  }
+
+  .notice-col:first-child {
+    border-right: none;
+    border-bottom: 1px solid var(--rule-hair);
+    padding: 18px 0;
+  }
+
+  .notice-col:last-child {
+    padding: 18px 0;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 0;
+  }
+
+  .sheet {
+    border: none;
+    padding: 16px 16px 28px;
+  }
+
+  .masthead-bar {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .masthead-seal-mirror {
+    display: none;
+  }
+
+  .masthead-seal {
+    width: 48px;
+    height: 48px;
+  }
+
+  .qubit-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .chronology-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chron-item {
+    border-right: none !important;
+    border-bottom: 1px solid var(--rule-hair) !important;
+  }
+
+  .chron-now {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
